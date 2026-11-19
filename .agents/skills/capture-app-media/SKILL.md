@@ -27,7 +27,7 @@ Real captures of the running app, never mockups. Personal calendars stay hidden;
 ## Run
 
 ```bash
-S=.claude/skills/capture-app-media/scripts
+S=.agents/skills/capture-app-media/scripts
 W=.capture                                 # gitignored; env.sh's $WORK
 # Build from a clean export of WallCal main, so uncommitted work in the WallCal repo stays out of the shots
 rm -rf $W/src && mkdir -p $W/src && git -C ~/Self-help/Swift/WallCal archive main | tar -x -C $W/src
