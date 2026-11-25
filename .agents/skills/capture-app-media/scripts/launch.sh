@@ -1,13 +1,17 @@
 #!/bin/zsh
-# launch.sh [-key value ...]: relaunch WallCal showing only the demo calendars, plus any setting overrides.
+# launch.sh [-key value ...]: relaunch WallCal showing only the demo data (democal), plus any setting overrides.
 # Overrides go through NSArgumentDomain; typed values must be plist XML: '<true/>', '<integer>7</integer>', '<string>…</string>'.
 # ONLY_FIRST=1 shows just the first demo calendar ("Work").
 source ${0:a:h}/env.sh
-ids() { python3 -I -c "import json,sys;print(' '.join(json.load(open(sys.argv[1]))[sys.argv[2]]))" $WORK/state.json $1; }
-cal="<dict>"; for id in $(awk '$1=="event-cal"{print $2}' $WORK/list.out); do cal+="<key>$id</key><false/>"; done
-i=0; for id in $(ids events); do i=$((i+1)); [[ -n $ONLY_FIRST && $i -gt 1 ]] && v='<false/>' || v='<true/>'; cal+="<key>$id</key>$v"; done; cal+="</dict>"
-rem="<dict>"; for id in $(awk '$1=="reminder-cal"{print $2}' $WORK/list.out); do rem+="<key>$id</key><false/>"; done
-for id in $(ids reminders); do rem+="<key>$id</key><true/>"; done; rem+="</dict>"
+# The user's own WallCal would show in captures and could take scripted clicks into their real calendars. Never quit it for them.
+pgrep -x WallCal >/dev/null && { echo "launch.sh: another WallCal is running; ask the user to quit it" >&2; exit 1; }
+[[ -f $WORK/demo.json ]] || { echo "launch.sh: no $WORK/demo.json; run democal first" >&2; exit 1; }
+# -demoData replaces the user's calendars and lists with the demo ones, held in memory; nothing is read or saved
+demo=$(python3 -I -c "import json,sys,base64
+d=json.load(open(sys.argv[1]))
+if sys.argv[2]:
+    first=d['calendars'][0]['title']; d['calendars']=d['calendars'][:1]; d['events']=[e for e in d['events'] if e['calendar']==first]
+print(base64.b64encode(json.dumps(d).encode()).decode())" $WORK/demo.json "$ONLY_FIRST")
 pkill -x $PROC; sleep 1
-open -n $APP --args -isFirstTimeLaunch '<false/>' -CalendarDisplayState "$cal" -ReminderDisplayState "$rem" "$@"
+open -n $APP --args -isFirstTimeLaunch '<false/>' -demoData "$demo" "$@"
 sleep 4

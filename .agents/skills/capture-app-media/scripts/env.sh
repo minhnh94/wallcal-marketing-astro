@@ -12,4 +12,4 @@ SCREEN=${SCREEN:-$(cat $WORK/screen.txt 2>/dev/null)}
 # designatedWindowScreen only applies on monitor changes; at launch the frame autosave key places the window. Pass both.
 FRAME_KEY="NSWindow Frame CalendarWindow"; FRAME="200 150 2160 1150 0 0 2560 1410 "
 WIN="<string>{\"screenName\":\"$SCREEN\",\"x\":200,\"y\":150,\"width\":2160,\"height\":1150}</string>"
-democal() { : > $WORK/democal.out; : > $WORK/democal.err; open -W -n --stdout $WORK/democal.out --stderr $WORK/democal.err $BIN/DemoCal.app --args "$@"; cat $WORK/democal.out $WORK/democal.err; }
+democal() { $BIN/democal "$@"; }   # writes the -demoData JSON; touches no calendar
