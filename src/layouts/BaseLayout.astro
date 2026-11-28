@@ -20,7 +20,7 @@ const alternates = locales.map((l) => ({
   hreflang: localeMeta[l].htmlLang,
   href: new URL(localizePath(basePath, l), Astro.site).href,
 }));
-const ogImage = new URL(locale === 'en' ? '/my-assets/og.jpg' : `/my-assets/og-${locale}.jpg`, Astro.site).href;
+const ogImage = new URL(locale === 'en' ? '/my-assets/og.jpg?v=2' : `/my-assets/og-${locale}.jpg?v=2`, Astro.site).href;
 const ogImageAlt = t.meta.ogImageAlt;
 ---
 <!DOCTYPE html>
