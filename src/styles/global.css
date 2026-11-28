@@ -27,7 +27,7 @@ layer(base);
   --color-ink-700: #3a3a44;
   --color-ink-500: #6b6b76;
   --color-ink-300: #b9b9c2;
-  --color-paper: #f7f6f3;
+  --color-paper: #eef3f9;
 
   --text-display: clamp(2.75rem, 6.5vw, 5.25rem);
   --text-display--line-height: 1.02;

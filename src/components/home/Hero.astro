@@ -9,10 +9,6 @@ const t = useTranslations(Astro.url).hero;
 ---
 
 <section class="relative isolate pt-32 md:pt-40">
-  <!-- Ambient wallpaper glow -->
-  <div class="absolute inset-x-0 top-0 h-[720px] -z-10 pointer-events-none" aria-hidden="true">
-    <div class="absolute left-1/2 top-[-180px] -translate-x-1/2 w-[1100px] h-[620px] rounded-full wallpaper opacity-30 blur-[120px]"></div>
-  </div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
     <div class="max-w-3xl mx-auto text-center">
@@ -95,7 +91,7 @@ const t = useTranslations(Astro.url).hero;
     <!-- WallCal's video (the App Store preview, rendered in the WallCal repo), one per locale.
          It plays muted on a loop by itself; the button restarts it with sound. -->
     <div class="relative mt-16 md:mt-20" data-aos="fade-up" data-aos-delay="200">
-      <div class="relative rounded-[22px] md:rounded-[32px] p-1.5 md:p-2 bg-white/60 ring-1 ring-black/[0.06] shadow-[0_40px_120px_-40px_rgba(60,30,90,0.45)]">
+      <div class="relative rounded-[22px] md:rounded-[32px] p-1.5 md:p-2 bg-white/75 backdrop-blur-xl ring-1 ring-white/90 shadow-[0_38px_90px_-24px_rgba(22,38,66,0.28),inset_0_1.5px_0_rgba(255,255,255,0.95)]">
         <div class="group relative overflow-hidden rounded-[17px] md:rounded-[25px] aspect-video bg-ink-900">
           <video
             class="absolute inset-0 w-full h-full object-cover"

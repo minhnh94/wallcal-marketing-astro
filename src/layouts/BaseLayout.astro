@@ -60,7 +60,7 @@ const ogImageAlt = t.meta.ogImageAlt;
       if (a) try { localStorage.setItem('wallcal-locale', a.getAttribute('data-posthog-to')); } catch (err) {}
     });
   </script>
-  <meta name="theme-color" content="#f7f6f3" />
+  <meta name="theme-color" content="#eef3f9" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WallCal" />
   <meta property="og:url" content={canonical} />
@@ -80,8 +80,10 @@ const ogImageAlt = t.meta.ogImageAlt;
   <meta name="twitter:image:alt" content={ogImageAlt} />
   <PostHog />
 </head>
-<body class="font-sans antialiased bg-paper text-ink-950">
-  <div class="flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
+<body class="font-sans antialiased text-ink-950 bg-transparent">
+  <!-- Fixed flowing Liquid Glass silk-wave backdrop matching the App Store screenshots & OG cards -->
+  <div class="fixed inset-0 z-0 pointer-events-none page-waves" aria-hidden="true"></div>
+  <div class="relative z-10 flex flex-col min-h-screen overflow-hidden supports-[overflow:clip]:overflow-clip">
     <Header />
     <main class="grow">
       <slot />

@@ -34,14 +34,18 @@
     @apply inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.14em] text-brand-600;
 }
 
-/* Desktop-wallpaper gradient used behind the product */
+/* Desktop-wallpaper wavy silk backdrop matching WallCal's Liquid Glass Studio screenshots */
 .wallpaper {
     background:
-        radial-gradient(60% 70% at 15% 20%, #ffb37a 0%, transparent 60%),
-        radial-gradient(55% 60% at 85% 15%, #ff7a8a 0%, transparent 60%),
-        radial-gradient(70% 80% at 80% 90%, #4bb4d6 0%, transparent 60%),
-        radial-gradient(60% 70% at 10% 95%, #6c5ce7 0%, transparent 65%),
-        linear-gradient(135deg, #f7a26b 0%, #c76ba8 50%, #3f7fc9 100%);
+        url('/my-assets/waves-card.svg') center / cover no-repeat,
+        linear-gradient(150deg, #e7f0fa 0%, #d1e3f5 48%, #dfd7ca 100%);
+}
+
+/* Fixed full-viewport pearl, glacier-ice & champagne silk waves matching App Store screenshots */
+.page-waves {
+    background:
+        url('/my-assets/waves-page.svg') center top / cover no-repeat,
+        linear-gradient(150deg, #f3f7fc 0%, #e4eef9 44%, #e9e4dc 100%);
 }
 
 .keycap {
