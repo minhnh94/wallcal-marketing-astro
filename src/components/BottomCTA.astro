@@ -9,39 +9,59 @@ const t = useTranslations(Astro.url).bottomCta;
 
 <section class="pt-24 md:pt-32 pb-20 md:pb-28" data-bottom-cta>
   <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="wallpaper relative overflow-hidden rounded-[32px] px-6 py-16 md:py-24 text-center" data-aos="fade-up">
-      <div class="glass relative mx-auto max-w-2xl rounded-[28px] px-6 py-12 md:px-12">
-        <img src="/my-assets/app-icon.png" alt="" width="72" height="72" class="mx-auto drop-shadow-lg" />
-        <h2 class="mt-6 text-h2 font-semibold text-balance">
-          {t.titleA}
-          <span class="font-serif italic font-normal">{t.titleEm}</span>
-        </h2>
-        <p class="mt-4 text-lg text-ink-700">{t.lead}</p>
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <a
-            class="btn btn-primary w-full sm:w-auto"
-            data-posthog-event="download_cta_clicked"
-            data-posthog-location="bottom_cta"
-            data-posthog-provider="app_store"
-            data-posthog-cta-text="Download now"
-            href={links.appStore}
-            target="_blank"
-            rel="nofollow noreferrer"
-          >
-            {t.download} <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a
-            class="btn btn-glass w-full sm:w-auto"
-            data-posthog-event="download_cta_clicked"
-            data-posthog-location="bottom_cta"
-            data-posthog-provider="setapp"
-            data-posthog-cta-text="Setapp"
-            href={links.setapp}
-            target="_blank"
-            rel="nofollow noreferrer"
-          >
-            {t.setapp}
-          </a>
+    <!-- Single sculpted Liquid Glass outer rim wrapping the deep Twilight Slate wavy silk CTA card -->
+    <div
+      class="rounded-[36px] p-2 bg-white/70 backdrop-blur-xl ring-1 ring-white/90 shadow-[0_38px_90px_-24px_rgba(22,38,66,0.28),inset_0_1.5px_0_rgba(255,255,255,0.95)]"
+      data-aos="fade-up"
+    >
+      <div class="wallpaper-dark relative overflow-hidden rounded-[29px] px-6 py-16 md:px-14 md:py-24 text-center text-white ring-1 ring-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
+        <div class="relative mx-auto max-w-2xl">
+          <!-- New Liquid Glass icon floating on a subtle dark-glass pedestal -->
+          <div class="mx-auto inline-flex items-center justify-center rounded-[24px] p-2.5 bg-white/10 ring-1 ring-white/20 backdrop-blur-xl shadow-[0_18px_40px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.35)]">
+            <img src="/my-assets/app-icon.png?v=2" alt="" width="76" height="76" class="block drop-shadow-[0_8px_16px_rgba(0,0,0,0.38)]" />
+          </div>
+
+          <div class="mt-7 flex items-center justify-center gap-1.5" aria-hidden="true">
+            <span class="h-1.5 w-6 rounded-full bg-[#0a84ff]"></span>
+            <span class="h-1.5 w-6 rounded-full bg-[#30d158]"></span>
+            <span class="h-1.5 w-6 rounded-full bg-[#ff9f0a]"></span>
+            <span class="h-1.5 w-6 rounded-full bg-[#ff375f]"></span>
+            <span class="h-1.5 w-6 rounded-full bg-[#bf5af2]"></span>
+          </div>
+
+          <h2 class="mt-6 text-h2 font-semibold text-balance text-white">
+            {t.titleA}
+            <span class="font-serif italic font-normal bg-gradient-to-r from-[#cde4ff] via-[#eef3fa] to-[#ecdcc8] bg-clip-text text-transparent">{t.titleEm}</span>
+          </h2>
+
+          <p class="mt-4 text-lg text-slate-200/80">{t.lead}</p>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              class="btn w-full sm:w-auto bg-white text-ink-950 shadow-[0_10px_28px_rgba(0,0,0,0.32),inset_0_1px_0_#fff] hover:bg-slate-100 hover:-translate-y-px"
+              data-posthog-event="download_cta_clicked"
+              data-posthog-location="bottom_cta"
+              data-posthog-provider="app_store"
+              data-posthog-cta-text="Download now"
+              href={links.appStore}
+              target="_blank"
+              rel="nofollow noreferrer"
+            >
+              {t.download} <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              class="btn w-full sm:w-auto bg-white/12 text-white ring-1 ring-white/25 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.28)] hover:bg-white/20 hover:-translate-y-px"
+              data-posthog-event="download_cta_clicked"
+              data-posthog-location="bottom_cta"
+              data-posthog-provider="setapp"
+              data-posthog-cta-text="Setapp"
+              href={links.setapp}
+              target="_blank"
+              rel="nofollow noreferrer"
+            >
+              {t.setapp}
+            </a>
+          </div>
         </div>
       </div>
     </div>

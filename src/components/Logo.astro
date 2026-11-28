@@ -9,6 +9,6 @@ const { dark = false } = Astro.props;
 const l = useLocalizePath(Astro.url);
 ---
 <a class="inline-flex items-center gap-2" href={l('/')} aria-label="WallCal">
-  <img src="/my-assets/app-icon.png" alt="" width="28" height="28" />
+  <img src="/my-assets/app-icon.png?v=2" alt="" width="28" height="28" />
   <span class:list={['text-[17px] font-semibold tracking-tight', dark ? 'text-white' : 'text-ink-950']}>WallCal</span>
 </a>
