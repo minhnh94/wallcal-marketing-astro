@@ -100,11 +100,11 @@ const t = useTranslations(Astro.url).hero;
             loop
             playsinline
             preload="auto"
-            poster={`${video}-poster.jpg`}
+            poster={`${video}-poster.jpg?v=2`}
             aria-label={t.videoLabel}
             data-hero-video
           >
-            <source src={`${video}.mp4`} type="video/mp4" />
+            <source src={`${video}.mp4?v=2`} type="video/mp4" />
           </video>
           <button
             type="button"
