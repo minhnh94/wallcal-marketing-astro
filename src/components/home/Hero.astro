@@ -102,10 +102,10 @@ const t = useTranslations(Astro.url).hero;
             preload="auto"
             poster={`${video}-poster.jpg?v=2`}
             aria-label={t.videoLabel}
+            src={`${video}-loop.mp4?v=2`}
+            data-sound-src={`${video}.mp4?v=2`}
             data-hero-video
-          >
-            <source src={`${video}.mp4?v=2`} type="video/mp4" />
-          </video>
+          ></video>
           <button
             type="button"
             class="absolute inset-0 flex items-end justify-end p-3 md:p-5 focus-visible:outline-none"
@@ -126,22 +126,41 @@ const t = useTranslations(Astro.url).hero;
         const video = document.querySelector('[data-hero-video]');
         const play = document.querySelector('[data-hero-play]');
         if (!video || !play) return;
-        // Muted loop for everyone, Reduce Motion included. iOS can refuse it (Low Power Mode blocks autoplay),
-        // so retry when the video comes into view, the tab comes back, or on the first touch.
-        // Until the visitor asks for sound (loop goes false), then it's theirs to pause.
-        const kick = () => { if (video.paused && video.loop) video.play().catch(() => {}); };
-        kick();
-        new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && kick()).observe(video);
-        document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && kick());
-        document.addEventListener('touchend', kick, { passive: true });
-        // The click restarts it from the top with sound.
+        // The preview has no audio track. Keep the audible file for a user gesture.
+        const preview = new AbortController();
+        const { signal } = preview;
+        const startPreview = () => {
+          if (signal.aborted || !video.paused) return;
+          video.muted = true;
+          video.play().catch(() => {
+            // A blocked preview still has the visible, keyboard-accessible play button.
+          });
+        };
+        // An early play() can fail before Safari has loaded enough of the video.
+        video.addEventListener('canplay', startPreview, { signal, once: true });
+        const visibility = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) startPreview();
+        });
+        visibility.observe(video);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) startPreview(); }, { signal });
+        window.addEventListener('pageshow', startPreview, { signal });
+        document.addEventListener('click', startPreview, { signal });
+        document.addEventListener('touchend', startPreview, { signal, passive: true });
+        startPreview();
+
         play.addEventListener('click', () => {
-          play.remove();
+          // Switch on this same element while the click is active. Never resume a manual pause.
+          preview.abort();
+          visibility.disconnect();
+          video.autoplay = false;
           video.loop = false;
+          video.src = video.dataset.soundSrc;
           video.muted = false;
-          video.currentTime = 0;
           video.controls = true;
-          video.play();
+          play.remove();
+          video.play().catch(() => {
+            // Leave native controls available if playback needs another tap.
+          });
         });
       })();
     </script>
