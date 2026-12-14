@@ -17,17 +17,17 @@ export const localeMeta: Record<Locale, {
   label: string;
   htmlLang: string;
   ogLocale: string;
-  videoLocale: 'en' | 'de' | 'ja' | 'zh';
+  videoLocale: Locale;
   ogImage: string;
 }> = {
   en: { label: 'English', htmlLang: 'en', ogLocale: 'en_US', videoLocale: 'en', ogImage: '/my-assets/og.jpg?v=2' },
   de: { label: 'Deutsch', htmlLang: 'de', ogLocale: 'de_DE', videoLocale: 'de', ogImage: '/my-assets/og-de.jpg?v=2' },
-  fr: { label: 'Français', htmlLang: 'fr', ogLocale: 'fr_FR', videoLocale: 'en', ogImage: '/my-assets/og.jpg?v=2' },
-  es: { label: 'Español', htmlLang: 'es', ogLocale: 'es_ES', videoLocale: 'en', ogImage: '/my-assets/og.jpg?v=2' },
+  fr: { label: 'Français', htmlLang: 'fr', ogLocale: 'fr_FR', videoLocale: 'fr', ogImage: '/my-assets/og.jpg?v=2' },
+  es: { label: 'Español', htmlLang: 'es', ogLocale: 'es_ES', videoLocale: 'es', ogImage: '/my-assets/og.jpg?v=2' },
   ja: { label: '日本語', htmlLang: 'ja', ogLocale: 'ja_JP', videoLocale: 'ja', ogImage: '/my-assets/og-ja.jpg?v=2' },
-  ko: { label: '한국어', htmlLang: 'ko', ogLocale: 'ko_KR', videoLocale: 'en', ogImage: '/my-assets/og.jpg?v=2' },
+  ko: { label: '한국어', htmlLang: 'ko', ogLocale: 'ko_KR', videoLocale: 'ko', ogImage: '/my-assets/og.jpg?v=2' },
   zh: { label: '简体中文', htmlLang: 'zh-Hans', ogLocale: 'zh_CN', videoLocale: 'zh', ogImage: '/my-assets/og-zh.jpg?v=2' },
-  'zh-hant': { label: '繁體中文', htmlLang: 'zh-Hant', ogLocale: 'zh_TW', videoLocale: 'en', ogImage: '/my-assets/og.jpg?v=2' },
+  'zh-hant': { label: '繁體中文', htmlLang: 'zh-Hant', ogLocale: 'zh_TW', videoLocale: 'zh-hant', ogImage: '/my-assets/og.jpg?v=2' },
 };
 
 const dictionaries = { en, de, fr, es, ja, ko, zh, 'zh-hant': zhHant };
