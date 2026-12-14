@@ -128,7 +128,7 @@ const en = {
         { text: 'Start at login' },
         { text: 'Place it on any connected monitor' },
         { text: 'Plays nice with other always-on-desktop apps' },
-        { text: 'English · Deutsch · 日本語 · 简体中文' },
+        { text: 'English · Deutsch · Français · Español · 日本語 · 한국어 · 简体中文 · 繁體中文' },
         { text: 'Pick which calendars & reminder lists show', addon: true },
         { text: 'Hide either panel for a minimal layout', addon: true },
         { text: '12- or 24-hour time, week starts Sunday or Monday', addon: true },

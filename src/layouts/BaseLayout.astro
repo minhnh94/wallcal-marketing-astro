@@ -20,7 +20,7 @@ const alternates = locales.map((l) => ({
   hreflang: localeMeta[l].htmlLang,
   href: new URL(localizePath(basePath, l), Astro.site).href,
 }));
-const ogImage = new URL(locale === 'en' ? '/my-assets/og.jpg?v=2' : `/my-assets/og-${locale}.jpg?v=2`, Astro.site).href;
+const ogImage = new URL(localeMeta[locale].ogImage, Astro.site).href;
 const ogImageAlt = t.meta.ogImageAlt;
 ---
 <!DOCTYPE html>
@@ -43,10 +43,12 @@ const ogImageAlt = t.meta.ogImageAlt;
         if (!saved && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) {
           var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
           for (var i = 0; i < langs.length; i++) {
-            var code = String(langs[i]).toLowerCase().split('-')[0];
+            var raw = String(langs[i]).toLowerCase();
+            var code = raw.split('-')[0];
             if (code === 'en') break;
-            if (supported.indexOf(code) !== -1) {
-              location.replace('/' + code + location.pathname + location.search + location.hash);
+            var target = code === 'zh' ? (/-(hant|tw|hk|mo)\b/.test(raw) ? 'zh-hant' : 'zh') : code;
+            if (supported.indexOf(target) !== -1) {
+              location.replace('/' + target + location.pathname + location.search + location.hash);
               break;
             }
           }

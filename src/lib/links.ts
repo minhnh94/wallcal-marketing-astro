@@ -9,8 +9,17 @@ export const links = {
   supportEmail: 'support@wallcal.app',
 };
 
-// App Store storefront per locale. English keeps the country-less URL so Apple picks the visitor's store.
-const storefront: Record<Locale, string | null> = { en: null, de: 'de', ja: 'jp', zh: 'cn' };
+// App Store storefront per locale. English and Spanish keep the country-less URL so Apple picks the visitor's store.
+const storefront: Record<Locale, string | null> = {
+  en: null,
+  de: 'de',
+  fr: 'fr',
+  es: null,
+  ja: 'jp',
+  ko: 'kr',
+  zh: 'cn',
+  'zh-hant': 'tw',
+};
 
 function withStorefront(url: string, locale: Locale): string {
   const cc = storefront[locale];

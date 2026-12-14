@@ -126,7 +126,7 @@ const ja: Dict = {
         { text: 'ログイン時に起動' },
         { text: '接続中のどのモニタにも配置可能' },
         { text: 'ほかの常時デスクトップ表示アプリとも共存' },
-        { text: 'English · Deutsch · 日本語 · 简体中文' },
+        { text: 'English · Deutsch · Français · Español · 日本語 · 한국어 · 简体中文 · 繁體中文' },
         { text: '表示するカレンダーとリマインダーリストを選択', addon: true },
         { text: 'どちらかのパネルを隠してミニマルに', addon: true },
         { text: '12/24時間表記、週の開始日は日曜か月曜', addon: true },

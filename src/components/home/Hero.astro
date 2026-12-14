@@ -1,9 +1,9 @@
 ---
 import { useLinks } from '../../lib/links';
-import { getLocale, useTranslations } from '../../i18n';
+import { getLocale, localeMeta, useTranslations } from '../../i18n';
 
 const links = useLinks(Astro.url);
-const video = `/my-assets/video/promo-${getLocale(Astro.url)}`;
+const video = `/my-assets/video/promo-${localeMeta[getLocale(Astro.url)].videoLocale}`;
 
 const t = useTranslations(Astro.url).hero;
 ---

@@ -126,7 +126,7 @@ const zh: Dict = {
         { text: '登录时启动' },
         { text: '可放置在任意已连接的显示器上' },
         { text: '与其他常驻桌面的应用和平共处' },
-        { text: 'English · Deutsch · 日本語 · 简体中文' },
+        { text: 'English · Deutsch · Français · Español · 日本語 · 한국어 · 简体中文 · 繁體中文' },
         { text: '选择显示哪些日历和提醒列表', addon: true },
         { text: '隐藏任一面板，布局更简洁', addon: true },
         { text: '12 或 24 小时制，一周从周日或周一开始', addon: true },

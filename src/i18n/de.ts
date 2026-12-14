@@ -126,7 +126,7 @@ const de: Dict = {
         { text: 'Bei Anmeldung starten' },
         { text: 'Auf jedem angeschlossenen Monitor platzierbar' },
         { text: 'Verträgt sich mit anderen Always-on-Desktop-Apps' },
-        { text: 'English · Deutsch · 日本語 · 简体中文' },
+        { text: 'English · Deutsch · Français · Español · 日本語 · 한국어 · 简体中文 · 繁體中文' },
         { text: 'Wähle, welche Kalender & Erinnerungslisten erscheinen', addon: true },
         { text: 'Blende eines der Felder für ein minimales Layout aus', addon: true },
         { text: '12- oder 24-Stunden-Format, Woche beginnt Sonntag oder Montag', addon: true },
